@@ -1,0 +1,33 @@
+amp_dtype: fp16
+data:
+  batch_size: 16
+  image_size: 224
+  manifest_path: data/manifest_images.parquet
+  num_workers: 4
+  patients_path: data/model_table_patients_clean.parquet
+  pin_memory: true
+device: cuda
+encoder:
+  grad_checkpointing: false
+  name: convnextv2_base.fcmae_ft_in22k_in1k
+  pretrained: true
+fusion:
+  type: concat
+mil:
+  pooling: mean
+model:
+  d_common: 256
+  d_tab: 128
+  dropout: 0.2
+  in_tabular_features: 21
+  modality_dropout_p: 0.25
+  tabular_subset: full
+training:
+  early_stopping_patience: 8
+  epochs: 20
+  exp_dir: experiments
+  grad_accum_steps: 4
+  lr: 0.0001
+  pos_weight: 2.8255
+  weight_decay: 0.01
+"\xEF\xBB\xBFseed": 42

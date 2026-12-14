@@ -1,0 +1,17 @@
+data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.pyc
+__pycache__/
+.cache/
+huggingface/
+kaggle.json
+.env
+*.parquet
+*.png
+*.jpg
+*.jpeg
+*.csv

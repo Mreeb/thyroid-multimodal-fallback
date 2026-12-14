@@ -1,0 +1,46 @@
+amp_dtype: fp16
+data:
+  batch_size: 16
+  image_size: 224
+  manifest_path: data/manifest_images.parquet
+  num_workers: 4
+  patients_path: data/model_table_patients_clean.parquet
+  pin_memory: true
+device: cuda
+encoder:
+  grad_checkpointing: false
+  name: convnextv2_base.fcmae_ft_in22k_in1k
+  pretrained: true
+fusion:
+  type: gate
+mil:
+  pooling: mean
+model:
+  d_common: 256
+  d_tab: 128
+  dropout: 0.2
+  excluded_tirads_indices:
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  excluded_tirads_names:
+  - tirads_1
+  - tirads_2
+  - tirads_3
+  - tirads_4
+  - tirads_5
+  in_tabular_features: 16
+  modality_dropout_p: 0.25
+  tabular_subset: no_tirads
+seed: 42
+training:
+  early_stopping_patience: 8
+  epochs: 20
+  exp_dir: runs
+  grad_accum_steps: 4
+  lr: 0.0001
+  pos_weight: 2.8255
+  weight_decay: 0.01
+"\xEF\xBB\xBFseed": 42

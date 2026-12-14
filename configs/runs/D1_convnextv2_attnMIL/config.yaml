@@ -1,0 +1,17 @@
+encoder:
+  name: convnextv2_base.fcmae_ft_in22k_in1k
+  pretrained: true
+fusion:
+  type: gate
+mil:
+  pooling: attention
+model:
+  d_common: 256
+  d_tab: 128
+  in_tabular_features: 21
+  modality_dropout_p: 0.25
+training:
+  early_stopping_patience: 8
+  epochs: 20
+  lr: 0.0001
+  pos_weight: 2.8255

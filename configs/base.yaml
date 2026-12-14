@@ -1,0 +1,38 @@
+﻿seed: 42
+device: "cuda"
+amp_dtype: "fp16" # NEVER bf16 on Turing Quadro RTX 3000 (sm_75)
+
+data:
+  manifest_path: "data/manifest_images.parquet"
+  patients_path: "data/model_table_patients_clean.parquet"
+  image_size: 224
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+
+encoder:
+  name: "resnet50"
+  pretrained: true
+  grad_checkpointing: false
+
+model:
+  in_tabular_features: 21
+  d_tab: 128
+  d_common: 256
+  modality_dropout_p: 0.25
+  dropout: 0.2
+
+fusion:
+  type: "gate" # 'gate' or 'concat'
+
+mil:
+  pooling: "mean" # 'mean', 'max', 'attention'
+
+training:
+  epochs: 15
+  lr: 0.0001
+  weight_decay: 0.01
+  grad_accum_steps: 4 # effective batch size = 64
+  early_stopping_patience: 8
+  pos_weight: 2.8255 # train split benign / malignant ratio (2105 / 745)
+  exp_dir: "experiments"
